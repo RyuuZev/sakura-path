@@ -1,0 +1,53 @@
+{
+  "name": "photo-sorter",
+  "version": "1.0.0",
+  "description": "Aplikasi sortir foto ke folder tujuan dengan cepat",
+  "main": "./out/main/index.js",
+  "author": "Pasya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RyuuZev/sakura-path.git"
+  },
+  "homepage": "https://github.com/RyuuZev/sakura-path#readme",
+  "bugs": {
+    "url": "https://github.com/RyuuZev/sakura-path/issues"
+  },
+  "keywords": [
+    "photo",
+    "photo-sorter",
+    "electron",
+    "react",
+    "typescript",
+    "windows"
+  ],
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "node --test tests/files.test.mjs tests/dimensions.test.mjs tests/thumbkey.test.mjs",
+    "fix:binaries": "node scripts/prepare-win-binaries.mjs",
+    "package": "npm run build && node scripts/prepare-win-binaries.mjs && electron-builder --win",
+    "package:dir": "npm run build && node scripts/prepare-win-binaries.mjs && electron-builder --win --dir"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}
